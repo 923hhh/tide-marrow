@@ -1,0 +1,7 @@
+/.codegraph/
+/.cursor/
+/work/
+/docs/research-journal/
+*.blend[0-9]*
+__pycache__/
+node_modules/
