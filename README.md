@@ -2,6 +2,16 @@
 
 海面退了，阀门仍在闭合。桥上三个穿赭色衣服的人，分别走到了外缘、肋廊和那张脸下方。
 
+## 在线漫游
+
+[直接进入肋廊](https://923hhh.github.io/tide-marrow/#walk) · [网页首页与五幅图集](https://923hhh.github.io/tide-marrow/)
+
+- 电脑使用 WASD 移动，按住鼠标拖动转头，按住 Shift 加速。手机用左下摇杆移动，拖动画面转头。
+- 顶部可切换长桥、肋廊、内殿、环视。环视时可拖动和缩放。右下角箭头重置当前位置，退出漫游可回到图集。
+- 网页需要 WebGL 2。可沿主桥和两条侧廊行走。实时材质、光照、雾和降面模型与 Cycles 原图存在区别。
+- 本地预览时，在仓库根目录执行 `python -m http.server 8080 --bind 127.0.0.1`，访问 [本机页面](http://127.0.0.1:8080/)。
+- 静态网站由 index.html 和 web 目录组成。网页的两份模型已用 gltfpack 压缩，封面与图集采用 WebP。修改 web/viewer.js 后，使用 `npm install --no-save --no-package-lock three@0.180.0 esbuild@0.25.10` 和 `npx esbuild web/viewer.js --bundle --minify --format=esm --outfile=web/engine.js` 重新打包。第三方库许可见 [NOTICE](web/NOTICE.txt)。
+
 ## 先看哪里
 
 直接用 Blender 打开 [潮髓.blend](潮髓.blend)。默认是便于交互的实体视图。按小键盘 0 可进出活动相机，时间轴的五帧用于切换静态取景。按 F12 渲染当前机位，或先看下面的原图。

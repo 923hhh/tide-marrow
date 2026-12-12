@@ -1,0 +1,83 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bone:#f0e7d6;--line:#e6d7bb61;--pad:clamp(22px,4.7vw,94px)}
+body{margin:0;color:var(--bone);background:#0d1011;font:15px/1.5 'Microsoft YaHei',sans-serif;overflow:hidden;user-select:none}
+[hidden]{display:none!important}
+button,a{display:inline-flex;align-items:center;justify-content:center;background:none;color:inherit;font:inherit;border:none;padding:0;text-decoration:none;cursor:pointer;transition:color .2s,background .2s,opacity .2s}
+button:hover,a:hover{color:#ffcb95}
+button:focus-visible,a:focus-visible{outline:2px solid #ffca91;outline-offset:4px}
+svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.5}
+#art,#stage,canvas,main,body:after{position:fixed;inset:0;width:100%;height:100%}
+#art{object-fit:cover;object-position:center 40%}
+#stage{visibility:hidden}
+canvas,#stick{touch-action:none}
+canvas{cursor:grab}
+canvas:active{cursor:grabbing}
+body:after{content:"";pointer-events:none;background:linear-gradient(180deg,#05090b8c,transparent 22%,transparent 50%,#040607c7),linear-gradient(90deg,#05060891,transparent 46%)}
+header,main,.tools,.actions,.row,.brand,#frames,nav{display:flex;align-items:center}
+header,main{justify-content:space-between;padding:0 var(--pad);z-index:2}
+header{position:fixed;inset:0 0 auto;height:clamp(78px,12vh,126px);pointer-events:none}
+.tools{gap:26px;font:15px Georgia,serif;pointer-events:auto}
+.tools button{min-height:42px}
+.brand{font:16px Georgia,serif;letter-spacing:.22em;gap:13px}
+main{align-items:end;padding-bottom:8vh;pointer-events:none}
+main button,.gallery{pointer-events:auto}
+.caption,.gallery{animation:appear .8s ease-out}
+@keyframes appear{from{opacity:0;transform:translateY(16px)}}
+.overline{letter-spacing:.4em;font-size:13px;display:flex;align-items:center;gap:16px}
+.overline:before{content:"";width:44px;height:1px;background:#c5a880}
+h1{font:normal clamp(88px,9vw,166px)/1.12 'Songti SC','SimSun',serif;letter-spacing:.12em;margin:.19em 0 .14em -.05em}
+p{font:18px/1.7 'Songti SC',SimSun,serif;letter-spacing:.15em;margin:0 0 4vh}
+.actions{gap:27px}
+.enter{padding:0 23px;height:55px;background:var(--bone);color:#18160f;gap:28px;letter-spacing:.13em;font-weight:600}
+.enter span{font:25px Georgia}
+.enter:hover{color:#080706;background:#fff7e6}
+#orbit{gap:9px;letter-spacing:.07em;min-height:44px}
+.row{margin-bottom:10px;font:22px Georgia,serif}
+.row button{height:36px;width:40px}
+#counter{margin-right:auto;font:15px 'Songti SC',SimSun,serif;letter-spacing:.12em}
+#frames{gap:9px}
+#frames img{width:clamp(62px,5.8vw,113px);aspect-ratio:1.48;object-fit:cover}
+#frames button{opacity:.64}
+#frames button[aria-pressed=true],#frames button:hover{opacity:1;outline:1px solid var(--bone);outline-offset:3px}
+#loading,#notice,#help,nav,#reset{position:fixed;z-index:3;background:#101112d9;border:1px solid var(--line);backdrop-filter:blur(10px)}
+#loading,#notice,#help,nav{left:50%;transform:translateX(-50%);white-space:nowrap}
+#loading,#notice{top:26%;padding:13px 24px}
+.live #stage{visibility:visible}
+.live #art,.live #intro,.live .tools a{display:none}
+.live:after{background:linear-gradient(#04070999,transparent 18%,transparent 83%,#0407097a)}
+nav{top:clamp(22px,4vh,48px);padding:4px}
+nav button{height:38px;padding:0 22px;letter-spacing:.12em}
+nav button[aria-pressed=true]{background:var(--bone);color:#12110d}
+#help,#reset{bottom:max(4vh,20px);height:44px}
+#help{display:grid;place-items:center;padding:0 21px;font-size:13px;letter-spacing:.08em;pointer-events:none}
+#reset{right:var(--pad);width:44px;font-size:24px}
+#stick{display:none;position:fixed;z-index:4;bottom:8vh;left:6vw;width:110px;height:110px;border:1px solid #eedfc48a;border-radius:50%;background:#13151666}
+#stick i{width:44px;height:44px;border-radius:50%;background:#eadcc8b0}
+@media(pointer:coarse){#stick{display:grid;place-items:center}}
+@media(max-width:900px){.live .brand{font-size:0}.live nav{top:74px}.live header{height:65px}}
+@media(max-width:760px){
+  .brand{font-size:12px;gap:8px}.brand img{width:25px}
+  .tools{gap:18px}
+  main{flex-direction:column;justify-content:flex-end;align-items:start;gap:4vh;padding-bottom:max(4.5vh,env(safe-area-inset-bottom))}
+  #art{object-position:center top;height:72%;object-fit:cover}
+  body:after{background:linear-gradient(#050708ab,transparent 18%,transparent 31%,#0d101188 49%,#0d1011 72%)}
+  h1{font-size:clamp(62px,9vh,95px);margin:.13em 0}
+  p{font-size:15px;margin-bottom:2.5vh}.overline{font-size:11px}
+  .actions{gap:20px}.enter{height:48px;gap:14px;padding:0 16px}
+  .gallery{width:100%}#frames{justify-content:space-between;gap:0}#frames img{width:16vw}
+  .row{margin-bottom:4px}nav button{padding:0 15px}
+  #help{font-size:12px;padding:0 10px;bottom:12px;height:34px}
+  #reset{bottom:9vh}
+  #notice{white-space:normal;width:85%}
+}
+@media(max-height:550px){
+  header,.live header{height:54px}.brand img{height:32px}
+  main{flex-direction:row;align-items:end;justify-content:space-between;gap:0;padding-bottom:6vh}
+  #art{height:100%}body:after{background:linear-gradient(0deg,#080908ce,transparent 75%)}
+  .gallery{width:auto}#frames{gap:8px}#frames img{width:7vw}
+  h1{font-size:55px}p,.overline{display:none}
+  .actions{gap:14px}.enter,#orbit{font-size:13px;height:42px;gap:7px}
+  .live nav,nav{top:8px}nav button{height:32px;padding:0 12px}
+  #help{padding:0 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

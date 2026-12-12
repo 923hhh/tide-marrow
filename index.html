@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d1011">
+<meta name="description" content="从潮间带的长桥，走进一座仍在呼吸的生物机械圣殿。">
+<title>潮髓 · Tide Marrow</title>
+<link rel="icon" href="web/mark.svg">
+<link rel="stylesheet" href="web/style.css">
+</head>
+<body>
+<img id="art" src="web/01.webp" alt="退潮后露出的圣殿，桥上有一个人" fetchpriority="high">
+<div id="stage"></div>
+<header>
+  <div class="brand"><img src="web/mark.svg" alt="" width="32" height="46"> TIDE MARROW</div>
+  <div class="tools">
+    <a href="https://github.com/923hhh/tide-marrow" target="_blank" rel="noopener">GitHub ↗</a>
+    <button id="full" aria-label="切换全屏" title="切换全屏"><svg viewBox="0 0 24 24"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15"/></svg></button>
+    <button id="exit" hidden>退出漫游</button>
+  </div>
+</header>
+<main id="intro">
+  <div class="caption">
+    <div class="overline">生物机械圣殿</div>
+    <h1>潮髓</h1>
+    <p>退潮之后，谁还在呼吸？</p>
+    <div class="actions">
+      <button class="enter" id="enter">走进圣殿 <span>→</span></button>
+      <button id="orbit"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-25 12 12)"/><circle cx="12" cy="12" r="7.4"/></svg>环绕观看</button>
+    </div>
+  </div>
+  <div class="gallery">
+    <div class="row">
+      <span id="counter" aria-live="polite">01　/　潮髓</span>
+      <button id="prev" aria-label="上一张">←</button><button id="next" aria-label="下一张">→</button>
+    </div>
+    <div id="frames" aria-label="渲染图集"></div>
+  </div>
+</main>
+<div id="loading" role="status" hidden>正在载入圣殿…</div>
+<div id="notice" role="alert" hidden></div>
+<section id="walk" hidden>
+  <nav aria-label="漫游位置">
+    <button>长桥</button><button>肋廊</button><button>内殿</button><button>环视</button>
+  </nav>
+  <div id="stick" aria-label="拖动摇杆移动"><i></i></div>
+  <div id="help"></div>
+  <button id="reset" title="重置视角" aria-label="重置视角">↺</button>
+</section>
+<script type="module" src="web/app.js"></script>
+</body>
+</html>

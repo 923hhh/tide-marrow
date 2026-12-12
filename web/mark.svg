@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -30 40 60" stroke="#ecdfc4" fill="none" stroke-width="1.4">
+<path id="a" d="M0-29C-3-13-22-9-5 12C-11 0-3-4 0-17M-17-16C-14-3-24 2-2 22L0 29"/>
+<use href="#a" transform="scale(-1 1)"/><path d="M0-8Q-7 0 0 10Q7 0 0-8Z"/>
+</svg>
